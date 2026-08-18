@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventify — Diyandi Festival 2026</title>
+<style>
+:root{--p:#7047e8;--p2:#a27cff;--dark:#171426;--bg:#f7f5fc;--card:#fff;--muted:#706b7f;--line:#e8e3f2;--gold:#f4b83f}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.5}
+button,input{font:inherit}a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:#fffdfcf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;font-weight:950}.logo span{color:var(--p)}
+.links{display:flex;align-items:center;gap:23px;font-weight:700;color:#4e485a}.links a:hover{color:var(--p)}
+.menu{display:none;border:0;background:none;font-size:1.5rem}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--p);color:#fff}.light{background:#fff;border:1px solid var(--line);color:var(--dark)}
+.hero{max-width:1180px;margin:auto;padding:68px 20px 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:#ece5ff;color:var(--p);font-weight:900;padding:7px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;letter-spacing:-3px;margin-bottom:18px}
+h1 span{color:var(--p)}.hero p{color:var(--muted);font-size:1.08rem;max-width:650px;margin-bottom:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-card{min-height:390px;border-radius:30px;background:linear-gradient(145deg,#6740db,#aa8aff);padding:25px;position:relative;overflow:hidden;box-shadow:0 20px 55px #5f42c333;color:#fff}
+.hero-card:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#fff2;right:-80px;top:-90px}
+.event-preview{position:absolute;left:11%;right:11%;top:14%;background:#fff;color:var(--dark);border-radius:22px;padding:22px;box-shadow:0 20px 40px #28125b33}
+.event-preview .day{font-size:3.4rem;line-height:1;font-weight:950;color:var(--p)}
+.event-preview small{font-size:.9rem}.event-preview h3{font-size:1.35rem;margin:10px 0 5px}
+.countdown{display:flex;gap:7px;margin-top:17px}.countdown div{background:#f2eff8;padding:8px;border-radius:9px;text-align:center;min-width:55px}.countdown b{display:block;color:var(--p)}
+section{max-width:1180px;margin:auto;padding:50px 20px}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.head h2{font-size:2rem}.head p{color:var(--muted)}
+.notice{background:#fff7dd;border:1px solid #f3dc9c;border-radius:14px;padding:13px 15px;color:#70551b;margin-bottom:20px;font-size:.92rem}
+.filters{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}.search{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;outline:none}
+select{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #24164d09;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #24164d16}
+.cover{height:155px;display:flex;align-items:center;justify-content:center;font-size:3.3rem;background:linear-gradient(135deg,#e6ddff,#d8c9ff);position:relative}
+.cover.gold{background:linear-gradient(135deg,#ffe7a7,#ffc75c)}.cover.blue{background:linear-gradient(135deg,#d6efff,#c7d7ff)}.cover.pink{background:linear-gradient(135deg,#ffd9ec,#e8d7ff)}
+.body{padding:17px}.tag{font-size:.72rem;font-weight:900;color:var(--p);text-transform:uppercase}.body h3{font-size:1.12rem;margin:5px 0 8px}.meta{color:var(--muted);font-size:.88rem;margin:3px 0}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.engage{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 9px;cursor:pointer}.iconbtn.active{background:#eee7ff;color:var(--p);border-color:#cfc1ff}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;padding:17px;font-weight:800}.cat div{font-size:1.7rem}
+.interact{background:var(--dark);color:#fff;border-radius:25px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.interact p{color:#c8c1d5}.poll{background:#252039;border-radius:16px;padding:20px}.poll h3{margin-bottom:12px}.poll button{display:block;width:100%;text-align:left;margin:8px 0;background:#fff;color:var(--dark);border:0;border-radius:10px;padding:11px;cursor:pointer}.poll button:hover{background:#eee8ff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.photo{height:145px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,#6f48e9,#c1aaff);color:#fff}
+footer{background:#11101a;color:#bdb7c9;padding:32px 20px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:#fff}
+.modal{display:none;position:fixed;inset:0;background:#0b0713aa;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.box{background:#fff;border-radius:20px;padding:25px;max-width:520px;width:100%;position:relative}.close{position:absolute;right:16px;top:10px;border:0;background:none;font-size:1.6rem;cursor:pointer}.box input,.box textarea{width:100%;margin:7px 0;padding:11px;border:1px solid var(--line);border-radius:9px}.box textarea{min-height:90px;resize:vertical}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.interact{grid-template-columns:1fr}.links{display:none}.menu{display:block}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-2px}.hero{padding-top:45px}}
+
+.external{color:var(--p);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.links a.social{font-size:.9rem}
+.quicklinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.comment-list{display:grid;gap:10px;margin-top:14px;max-height:250px;overflow:auto}
+.comment{background:#f6f3fb;border-radius:12px;padding:11px 13px}.comment b{font-size:.9rem}.comment small{color:var(--muted)}
+.reaction-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.reaction{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.reaction:hover{background:#eee7ff}
+.progress{height:9px;background:#3a3450;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--p2);width:72%}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="logo" href="#">Event<span>ify</span></a><div class="links"><a href="#events">Events</a><a href="#engage">Engage</a><a href="#community">Community</a><a href="#gallery">Gallery</a><a href="#about">About</a><button class="btn primary" onclick="openCreate()">+ Add Event</button></div><button class="menu" onclick="alert('Use the page sections below to explore events.')">☰</button></nav></header>
+
+<main>
+<section class="hero">
+<div><div class="badge">🎉 DIYANDI FESTIVAL 2026 · ILIGAN CITY</div><h1>Celebrate the spirit of <span>Iligan.</span></h1><p>Discover verified 2026 festival activities, follow the latest highlights, react to events, and tell the community what you are excited to see.</p><div class="actions"><a href="#events" class="btn primary">Explore 2026 Events ↓</a><a href="#engage" class="btn light">Join the Conversation</a></div></div>
+<div class="hero-card"><div class="event-preview"><div class="day">28</div><small>SEPTEMBER 2026</small><h3>Kasadya Street Dancing Competition</h3><p>📍 Iligan City · Major festival highlight</p><div class="countdown"><div><b id="d">--</b><small>days</small></div><div><b id="h">--</b><small>hrs</small></div><div><b id="m">--</b><small>min</small></div><div><b id="s">--</b><small>sec</small></div></div></div></div>
+</section>
+
+<section id="events">
+<div class="head"><div><h2>Featured Diyandi 2026 Events</h2><p>Real activities found in current 2026 announcements.</p></div></div>
+<div class="notice">⚠️ <b>Schedule note:</b> The 2026 festival program is still being announced. Dates shown here are only included when a current source provides them. More activities may be added as official details are released.</div><div class="quicklinks">
+<a class="btn light" target="_blank" rel="noopener" href="https://www.facebook.com/TurismoIligan/">📣 Turismo Iligan Updates ↗</a>
+<a class="btn light" target="_blank" rel="noopener" href="https://tpb.gov.ph/events/diyandi-festival-sa-iligan/">🏛️ Tourism Promotions Board ↗</a>
+<a class="btn light" href="mailto:diyandifestivalsailigan@gmail.com">✉️ Email Festival Team</a>
+<a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Iligan+City+Philippines">📍 Open Iligan Map ↗</a>
+</div>
+<div class="filters"><input class="search" id="q" placeholder="🔎 Search an event..." oninput="filter()"><select id="cat" onchange="filter()"><option value="all">All categories</option><option>Culture</option><option>Sports</option><option>Community</option><option>Pageant</option><option>Gaming</option></select></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="engage">
+<div class="interact"><div><h2>💜 Be Part of the Celebration</h2><p style="margin-top:8px">Eventify is designed to let visitors do more than read a schedule. React, save favorites, vote, and share what they are looking forward to.</p><div style="margin-top:18px"><button class="btn primary" onclick="showToast('Thanks for joining the Diyandi community!')">I'm Excited! 🎉</button></div></div><div class="poll"><h3>What are you most excited for?</h3><button onclick="vote(this)">💃 Kasadya Street Dancing</button><button onclick="vote(this)">👑 Miss Iligan</button><button onclick="vote(this)">🎮 Diyandi Esports Cup</button><button onclick="vote(this)">🥊 Professional Boxing</button><p id="pollmsg" style="margin-top:10px;font-size:.9rem"></p></div></div>
+</section>
+
+<section id="gallery"><div class="head"><div><h2>Festival Vibes</h2><p>A visual space for culture, music, dance, and community.</p></div></div><div class="gallery"><div class="photo">💃</div><div class="photo">🥁</div><div class="photo">🎭</div><div class="photo">⛪</div></div></section>
+
+<section id="community">
+<div class="head"><div><h2>💬 Community Wall</h2><p>React to the festival and leave a message for fellow Iliganons.</p></div></div>
+<div class="interact">
+<div>
+<h3>How are you feeling about Diyandi 2026?</h3>
+<div class="reaction-row">
+<button class="reaction" onclick="react('🎉 Excited')">🎉 Excited <span id="r1">0</span></button>
+<button class="reaction" onclick="react('💃 Ready to dance')">💃 Ready to dance <span id="r2">0</span></button>
+<button class="reaction" onclick="react('❤️ Proud Iliganon')">❤️ Proud Iliganon <span id="r3">0</span></button>
+</div>
+<div style="margin-top:22px">
+<input id="commentName" class="search" style="min-width:100%" placeholder="Your name">
+<textarea id="commentText" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:85px" placeholder="Share your favorite Diyandi memory or what you're excited for..."></textarea>
+<button class="btn primary" style="margin-top:10px" onclick="postComment()">Post Comment 💬</button>
+</div>
+<div class="comment-list" id="comments"></div>
+</div>
+<div class="poll">
+<h3>🔥 Festival excitement meter</h3>
+<p>Based on visitor interactions in this demo.</p>
+<div class="progress"><span id="meter"></span></div>
+<p id="meterText">72% community excitement</p>
+<hr style="border:0;border-top:1px solid #3a3450;margin:18px 0">
+<h3>🎯 Mini Quiz</h3>
+<p style="margin:6px 0 10px">Who is Diyandi Festival traditionally held in honor of?</p>
+<button onclick="quiz(this,true)">St. Michael the Archangel</button>
+<button onclick="quiz(this,false)">St. Peter</button>
+<button onclick="quiz(this,false)">St. Francis</button>
+<p id="quizmsg" style="margin-top:8px"></p>
+</div>
+</div>
+</section>
+
+<section id="about"><div class="head"><div><h2>About Diyandi</h2><p>Diyandi is Iligan City's annual celebration honoring St. Michael the Archangel and showcasing cultural heritage.</p></div></div><div class="notice">The Tourism Promotions Board describes Diyandi Festival sa Iligan as a fiesta honoring St. Michael the Archangel, with activities including Miss Iligan, street dancing and tableau competition, and a ceremonial dance reflecting Maranao and Higa-onon traditions.</div></section>
+</main>
+<footer><div class="foot"><div><b>Eventify</b><br>Discover · Engage · Celebrate</div><div>Sources checked August 18, 2026 · <a class="external" target="_blank" rel="noopener" href="https://www.facebook.com/TurismoIligan/">Turismo Iligan</a> · <a class="external" target="_blank" rel="noopener" href="https://tpb.gov.ph/events/diyandi-festival-sa-iligan/">TPB</a></div></div></footer>
+
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">×</button><h2 id="mt">Share an Event</h2><p id="md" style="color:var(--muted);margin:6px 0 14px">Add an event suggestion for the community.</p><input id="name" placeholder="Your name"><input id="event" placeholder="Event name"><textarea id="details" placeholder="Event date, venue, or details"></textarea><button class="btn primary" onclick="submit()">Submit</button></div></div>
+<script>
+const events=[
+{title:"Diyandi Esports Cup 2026: Tri-Culture Digital Showdown",cat:"Gaming",date:"September 19, 2026",place:"Iligan City Public Plaza",info:"Mobile Legends live finals; spectators are free. Prize pool starts at ₱15,000.",icon:"🎮",cls:"blue",eng:128},
+{title:"Asenso Iliganon Diyandi Mass Wedding",cat:"Community",date:"September 22, 2026",place:"Iligan City",info:"Mass wedding organized as part of Diyandi Festival 2026.",icon:"💍",cls:"pink",eng:94},
+{title:"Professional Boxing — Ringmaster Boxing Promotions",cat:"Sports",date:"September 26, 2026",place:"Iligan City",info:"Professional boxing event presented with the LGU as part of the festival.",icon:"🥊",cls:"gold",eng:156},
+{title:"Kasadya Street Dancing Competition",cat:"Culture",date:"September 28, 2026",place:"Iligan City",info:"Major Diyandi cultural highlight celebrating Iligan's traditions, creativity, and community.",icon:"💃",cls:"",eng:311},
+{title:"Miss Iligan 2026",cat:"Pageant",date:"September 2026 · exact date TBA",place:"Iligan City",info:"Fifteen official candidates are competing for the city's crown.",icon:"👑",cls:"pink",eng:207},
+{title:"Diyandi Pawshionista Twinning 2026",cat:"Community",date:"September 2026 · exact date TBA",place:"Iligan City",info:"A festival activity inviting pet owners to celebrate with their pets.",icon:"🐶",cls:"blue",eng:73},
+{title:"Diyandi Pickleball Festival 2026 Invitational",cat:"Sports",date:"September 2026 · schedule TBA",place:"Iligan City",info:"Invitational pickleball activity announced for the festival season.",icon:"🏓",cls:"gold",eng:61}
+];
+function render(list=events){document.getElementById('grid').innerHTML=list.map((e,i)=>`<article class="card"><div class="cover ${e.cls}">${e.icon}</div><div class="body"><div class="tag">${e.cat}</div><h3>${e.title}</h3><div class="meta">📅 ${e.date}</div><div class="meta">📍 ${e.place}</div><div class="meta">${e.info}</div><div class="card-foot"><span style="font-size:.85rem;color:var(--muted)" id="count${i}">❤️ ${e.eng} interested</span><div class="engage"><button class="iconbtn" onclick="like(this,${i})">♡</button><button class="iconbtn" onclick="share('${e.title.replace(/'/g,"\\'")}')">↗</button></div></div></div></article>`).join('')}
+function filter(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;render(events.filter(e=>(e.title.toLowerCase().includes(q)||e.info.toLowerCase().includes(q)||e.cat.toLowerCase().includes(q))&&(c==='all'||e.cat===c)))}
+function like(btn,i){btn.classList.toggle('active');events[i].eng+=btn.classList.contains('active')?1:-1;btn.textContent=btn.classList.contains('active')?'♥':'♡';document.getElementById('count'+i).textContent='❤️ '+events[i].eng+' interested'}
+function share(t){if(navigator.share)navigator.share({title:t,text:'Check out this Diyandi Festival 2026 event on Eventify!'});else showToast('Event link ready to share: '+t)}
+function calendar(title){
+ const start='20260928T080000'; const end='20260928T170000';
+ const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title+' — Diyandi Festival 2026')+'&dates='+start+'/'+end+'&details='+encodeURIComponent('Diyandi Festival 2026, Iligan City. Check official Turismo Iligan updates for final schedule.')+'&location='+encodeURIComponent('Iligan City, Philippines');
+ window.open(url,'_blank');
+}
+function vote(btn){document.querySelectorAll('.poll button').forEach(b=>b.style.opacity='.55');btn.style.opacity='1';document.getElementById('pollmsg').textContent='🎉 Your vote has been recorded!'}
+function showToast(t){alert(t)}
+function openCreate(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function submit(){if(!document.getElementById('event').value){alert('Please enter an event name.');return}alert('Thanks! Your event suggestion was submitted in this demo.');document.getElementById('event').value='';document.getElementById('details').value='';closeModal()}
+
+const reactions={r1:0,r2:0,r3:0};
+function react(kind){
+  const map={'🎉 Excited':'r1','💃 Ready to dance':'r2','❤️ Proud Iliganon':'r3'};
+  reactions[map[kind]]++;
+  document.getElementById(map[kind]).textContent=reactions[map[kind]];
+  let total=reactions.r1+reactions.r2+reactions.r3;
+  let pct=Math.min(99,72+total*2);
+  document.getElementById('meter').style.width=pct+'%';
+  document.getElementById('meterText').textContent=pct+'% community excitement';
+}
+function postComment(){
+  const n=document.getElementById('commentName').value.trim()||'Anonymous Iliganon';
+  const t=document.getElementById('commentText').value.trim();
+  if(!t){alert('Please write a comment first.');return}
+  const box=document.createElement('div');box.className='comment';
+  box.innerHTML='<b>'+escapeHtml(n)+'</b><br>'+escapeHtml(t)+'<br><small>Just now · 💜</small>';
+  document.getElementById('comments').prepend(box);
+  document.getElementById('commentText').value='';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function quiz(btn,correct){
+  document.querySelectorAll('#community .poll button').forEach(b=>b.disabled=true);
+  document.getElementById('quizmsg').textContent=correct?'✅ Correct! Diyandi honors St. Michael the Archangel.':'❌ Not quite — try the first answer!';
+}
+const target=new Date('2026-09-28T08:00:00+08:00');
+function tick(){let x=Math.max(0,target-new Date()),d=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4),s=Math.floor(x%6e4/1e3);document.getElementById('d').textContent=d;document.getElementById('h').textContent=h;document.getElementById('m').textContent=m;document.getElementById('s').textContent=s}setInterval(tick,1000);tick();render();
+</script>
+</body>
+</html>
